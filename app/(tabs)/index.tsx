@@ -1,14 +1,25 @@
-import { StyleSheet } from 'react-native';
+// app/tabs/index.tsx
+import React, { useRef } from 'react';
+import { StyleSheet, View } from 'react-native';
+import MapView from 'react-native-maps';
 
-import EditScreenInfo from '@/components/EditScreenInfo';
-import { Text, View } from '@/components/Themed';
+const INITIAL_REGION = {
+  latitude: 35.4676,
+  longitude: -97.5164,
+  latitudeDelta: 3,
+  longitudeDelta: 5,
+};
 
-export default function TabOneScreen() {
+export default function OklahomaMapTab() {
+  const mapRef = useRef(null);
+
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Tab One</Text>
-      <View style={styles.separator} lightColor="#eee" darkColor="rgba(255,255,255,0.1)" />
-      <EditScreenInfo path="app/(tabs)/index.tsx" />
+      <MapView
+        style={StyleSheet.absoluteFillObject}
+        initialRegion={INITIAL_REGION}
+        ref={mapRef}
+      />
     </View>
   );
 }
@@ -16,16 +27,5 @@ export default function TabOneScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  separator: {
-    marginVertical: 30,
-    height: 1,
-    width: '80%',
   },
 });
